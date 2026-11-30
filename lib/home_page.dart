@@ -16,6 +16,7 @@ class _HomePageState extends State<HomePage> {
   late Brightness brightness;
 
   final brightnessValues = Brightness.values.reversed;
+  bool useSystem = false;
 
   @override
   void didChangeDependencies() {
@@ -95,6 +96,7 @@ class _HomePageState extends State<HomePage> {
                   onChanged: (value) {
                     setState(() {
                       brightness = value;
+                      useSystem = false;
                     });
                   },
                 ),
@@ -111,19 +113,31 @@ class _HomePageState extends State<HomePage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Skip",
+                "Use system",
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
               ),
 
               GestureDetector(
-                onTap: () {},
-                child: Container(
+                onTap: () {
+                  setState(() {
+                    useSystem = !useSystem;
+                  });
+                },
+                child: AnimatedContainer(
+                  duration: Durations.short2,
+                  curve: Curves.easeOut,
                   padding: EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: AppColors.lightGray,
+                    color: useSystem ? AppColors.lightGray : null,
                     shape: BoxShape.circle,
+                    border: Border.all(color: AppColors.lightGray),
                   ),
-                  child: Icon(Icons.arrow_forward_rounded, size: 32),
+                  child: AnimatedOpacity(
+                    duration: Durations.short2,
+                    curve: Curves.easeOut,
+                    opacity: useSystem ? 1 : 0,
+                    child: Icon(Icons.check, size: 32),
+                  ),
                 ),
               ),
             ],
