@@ -1,8 +1,8 @@
-import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:test_themes_switcher/constants/app_colors.dart';
 import 'package:test_themes_switcher/constants/app_icons.dart';
+import 'package:test_themes_switcher/extensions/context_extensions.dart';
 import 'package:test_themes_switcher/widgets/toggle_switch.dart';
 
 class HomePage extends StatefulWidget {
@@ -13,16 +13,10 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  late Brightness brightness;
+  Brightness brightness = Brightness.light;
 
   final brightnessValues = Brightness.values.reversed;
   bool useSystem = false;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    brightness = Theme.of(context).brightness;
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,10 +33,18 @@ class _HomePageState extends State<HomePage> {
                   spacing: 12,
                   children: [
                     //* DAY-NIGHT ICON
-                    SvgPicture.asset(
-                      AppIconPaths.sunColor,
-                      width: 112,
-                      height: 112,
+                    Builder(
+                      builder: (context) {
+                        final brightness = context.colorScheme.brightness;
+
+                        return SvgPicture.asset(
+                          brightness == Brightness.light
+                              ? AppIconPaths.sunColor
+                              : AppIconPaths.cloudMoon,
+                          width: 112,
+                          height: 112,
+                        );
+                      },
                     ),
 
                     //* HEADER TEXT
@@ -51,6 +53,7 @@ class _HomePageState extends State<HomePage> {
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 20,
+                        color: Theme.of(context).colorScheme.inverseSurface,
                       ),
                     ),
 
@@ -79,6 +82,7 @@ class _HomePageState extends State<HomePage> {
                       Brightness.light => "Light",
                       Brightness.dark => "Dark",
                     };
+                    final currentBrightness = context.colorScheme.brightness;
 
                     return Text(
                       text,
@@ -86,8 +90,12 @@ class _HomePageState extends State<HomePage> {
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
                         color: Color.lerp(
-                          AppColors.black,
-                          AppColors.white,
+                          currentBrightness == Brightness.light
+                              ? Theme.of(context).colorScheme.inverseSurface
+                              : context.colorScheme.surface,
+                          currentBrightness == Brightness.light
+                              ? Theme.of(context).colorScheme.surface
+                              : context.colorScheme.inverseSurface,
                           local.animationValue,
                         ),
                       ),
@@ -128,15 +136,23 @@ class _HomePageState extends State<HomePage> {
                   curve: Curves.easeOut,
                   padding: EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: useSystem ? AppColors.lightGray : null,
+                    color: useSystem
+                        ? context.colorScheme.surfaceContainer
+                        : null,
                     shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.lightGray),
+                    border: Border.all(
+                      color: context.colorScheme.surfaceContainer,
+                    ),
                   ),
                   child: AnimatedOpacity(
                     duration: Durations.short2,
                     curve: Curves.easeOut,
                     opacity: useSystem ? 1 : 0,
-                    child: Icon(Icons.check, size: 32),
+                    child: Icon(
+                      Icons.check,
+                      size: 32,
+                      color: context.colorScheme.surface,
+                    ),
                   ),
                 ),
               ),

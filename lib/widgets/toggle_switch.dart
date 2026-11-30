@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:test_themes_switcher/constants/app_colors.dart';
+import 'package:test_themes_switcher/extensions/context_extensions.dart';
 
 class ToggleSwitch<T> extends StatelessWidget {
   const ToggleSwitch({
@@ -46,8 +47,8 @@ class ToggleSwitch<T> extends StatelessWidget {
             selectedIconScale: 1,
             style: ToggleStyle(
               borderRadius: BorderRadius.circular(999),
-              indicatorColor: AppColors.gray,
-              backgroundColor: AppColors.lightGray,
+              indicatorColor: context.colorScheme.surfaceContainerHigh,
+              backgroundColor: context.colorScheme.surfaceContainer,
             ),
 
             onChanged: onChanged,
@@ -68,7 +69,9 @@ class ToggleSwitch<T> extends StatelessWidget {
               width: size,
               height: size,
               decoration: BoxDecoration(
-                color: isSelected ? AppColors.darkGray : AppColors.lightGray,
+                color: isSelected
+                    ? Theme.of(context).colorScheme.onSurface
+                    : Theme.of(context).colorScheme.surfaceContainer,
                 shape: BoxShape.circle,
               ),
             );
