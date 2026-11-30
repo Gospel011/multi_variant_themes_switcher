@@ -29,70 +29,102 @@ class _HomePageState extends State<HomePage> {
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            spacing: 30,
-            children: [
-              Column(
-                spacing: 12,
-                children: [
-                  //* DAY-NIGHT ICON
-                  SvgPicture.asset(
-                    AppIconPaths.sunColor,
-                    width: 112,
-                    height: 112,
-                  ),
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 30,
+              children: [
+                Column(
+                  spacing: 12,
+                  children: [
+                    //* DAY-NIGHT ICON
+                    SvgPicture.asset(
+                      AppIconPaths.sunColor,
+                      width: 112,
+                      height: 112,
+                    ),
 
-                  //* HEADER TEXT
-                  Text(
-                    "Choose a style",
-                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 20),
-                  ),
+                    //* HEADER TEXT
+                    Text(
+                      "Choose a style",
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 20,
+                      ),
+                    ),
 
-                  //* SUBTITLE
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                    child: Text(
-                      "Pop or subtle. Day or night. Customize your interface",
-                      textAlign: TextAlign.center,
+                    //* SUBTITLE
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                      child: Text(
+                        "Pop or subtle. Day or night. Customize your interface",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+
+                //* TOOGLE SWITCH
+                ToggleSwitch(
+                  value: brightness,
+                  values: brightnessValues,
+                  customIconBuilder: (context, local, global) {
+                    final value = local.value;
+                    final text = switch (value) {
+                      Brightness.light => "Light",
+                      Brightness.dark => "Dark",
+                    };
+
+                    return Text(
+                      text,
                       style: TextStyle(
                         fontSize: 16,
-                        fontWeight: FontWeight.w500,
+                        fontWeight: FontWeight.w800,
+                        color: Color.lerp(
+                          AppColors.black,
+                          AppColors.white,
+                          local.animationValue,
+                        ),
                       ),
-                    ),
-                  ),
-                ],
+                    );
+                  },
+                  onChanged: (value) {
+                    setState(() {
+                      brightness = value;
+                    });
+                  },
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.only(left: 16.0, right: 16, bottom: 16),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "Skip",
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
               ),
 
-              //* TOOGLE SWITCH
-              ToggleSwitch(
-                value: brightness,
-                values: brightnessValues,
-                customIconBuilder: (context, local, global) {
-                  final value = local.value;
-                  final text = switch (value) {
-                    Brightness.light => "Light",
-                    Brightness.dark => "Dark",
-                  };
-
-                  return Text(
-                    text,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
-                      color: Color.lerp(
-                        AppColors.black,
-                        AppColors.white,
-                        local.animationValue,
-                      ),
-                    ),
-                  );
-                },
-                onChanged: (value) {
-                  setState(() {
-                    brightness = value;
-                  });
-                },
+              GestureDetector(
+                onTap: () {},
+                child: Container(
+                  padding: EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: AppColors.lightGray,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(Icons.arrow_forward_rounded, size: 32),
+                ),
               ),
             ],
           ),
