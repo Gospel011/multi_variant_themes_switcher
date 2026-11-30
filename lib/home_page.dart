@@ -1,0 +1,103 @@
+import 'package:animated_toggle_switch/animated_toggle_switch.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:test_themes_switcher/constants/app_colors.dart';
+import 'package:test_themes_switcher/constants/app_icons.dart';
+import 'package:test_themes_switcher/widgets/toggle_switch.dart';
+
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  late Brightness brightness;
+
+  final brightnessValues = Brightness.values.reversed;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    brightness = Theme.of(context).brightness;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            spacing: 30,
+            children: [
+              Column(
+                spacing: 12,
+                children: [
+                  //* DAY-NIGHT ICON
+                  SvgPicture.asset(
+                    AppIconPaths.sunColor,
+                    width: 112,
+                    height: 112,
+                  ),
+
+                  //* HEADER TEXT
+                  Text(
+                    "Choose a style",
+                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 20),
+                  ),
+
+                  //* SUBTITLE
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    child: Text(
+                      "Pop or subtle. Day or night. Customize your interface",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+
+              //* TOOGLE SWITCH
+              ToggleSwitch(
+                value: brightness,
+                values: brightnessValues,
+                customIconBuilder: (context, local, global) {
+                  final value = local.value;
+                  final text = switch (value) {
+                    Brightness.light => "Light",
+                    Brightness.dark => "Dark",
+                  };
+
+                  return Text(
+                    text,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      color: Color.lerp(
+                        AppColors.black,
+                        AppColors.white,
+                        local.animationValue,
+                      ),
+                    ),
+                  );
+                },
+                onChanged: (value) {
+                  setState(() {
+                    brightness = value;
+                  });
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
