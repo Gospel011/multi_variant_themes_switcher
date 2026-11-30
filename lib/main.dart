@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:test_themes_switcher/constants/app_theme.dart';
 import 'package:test_themes_switcher/home_page.dart';
+import 'package:test_themes_switcher/providers/theme_provider.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => ThemeProvider(),
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -14,7 +21,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Themes Switcher',
-      themeMode: ThemeMode.light,
+      themeMode: context.select((ThemeProvider provider) => provider.themeMode),
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       home: HomePage(),

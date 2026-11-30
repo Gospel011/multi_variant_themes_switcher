@@ -1,25 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:test_themes_switcher/constants/app_colors.dart';
+import 'package:provider/provider.dart';
 import 'package:test_themes_switcher/constants/app_icons.dart';
 import 'package:test_themes_switcher/extensions/context_extensions.dart';
+import 'package:test_themes_switcher/providers/theme_provider.dart';
 import 'package:test_themes_switcher/widgets/toggle_switch.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  Brightness brightness = Brightness.light;
-
-  final brightnessValues = Brightness.values.reversed;
-  bool useSystem = false;
-
-  @override
   Widget build(BuildContext context) {
+    final themeMode = context.watch<ThemeProvider>().themeMode;
+    final useSystem = themeMode == ThemeMode.system;
+    final brightness = context.colorScheme.brightness;
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -37,12 +31,21 @@ class _HomePageState extends State<HomePage> {
                       builder: (context) {
                         final brightness = context.colorScheme.brightness;
 
-                        return SvgPicture.asset(
-                          brightness == Brightness.light
-                              ? AppIconPaths.sunColor
-                              : AppIconPaths.cloudMoon,
-                          width: 112,
-                          height: 112,
+                        return AnimatedCrossFade(
+                          firstChild: SvgPicture.asset(
+                            AppIconPaths.sunColor,
+                            height: 112,
+                          ),
+                          secondChild: SvgPicture.asset(
+                            AppIconPaths.cloudMoon,
+                            height: 112,
+                          ),
+                          crossFadeState: brightness == Brightness.light
+                              ? CrossFadeState.showFirst
+                              : CrossFadeState.showSecond,
+                          duration: Durations.medium2,
+                          firstCurve: Curves.easeOut,
+                          secondCurve: Curves.easeOut,
                         );
                       },
                     ),
@@ -74,15 +77,14 @@ class _HomePageState extends State<HomePage> {
 
                 //* TOOGLE SWITCH
                 ToggleSwitch(
-                  value: brightness,
-                  values: brightnessValues,
+                  value: context.colorScheme.brightness,
+                  values: Brightness.values.reversed,
                   customIconBuilder: (context, local, global) {
                     final value = local.value;
                     final text = switch (value) {
                       Brightness.light => "Light",
                       Brightness.dark => "Dark",
                     };
-                    final currentBrightness = context.colorScheme.brightness;
 
                     return Text(
                       text,
@@ -90,10 +92,10 @@ class _HomePageState extends State<HomePage> {
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
                         color: Color.lerp(
-                          currentBrightness == Brightness.light
+                          brightness == Brightness.light
                               ? Theme.of(context).colorScheme.inverseSurface
                               : context.colorScheme.surface,
-                          currentBrightness == Brightness.light
+                          brightness == Brightness.light
                               ? Theme.of(context).colorScheme.surface
                               : context.colorScheme.inverseSurface,
                           local.animationValue,
@@ -102,10 +104,7 @@ class _HomePageState extends State<HomePage> {
                     );
                   },
                   onChanged: (value) {
-                    setState(() {
-                      brightness = value;
-                      useSystem = false;
-                    });
+                    context.read<ThemeProvider>().toggleTheme(context);
                   },
                 ),
               ],
@@ -127,9 +126,7 @@ class _HomePageState extends State<HomePage> {
 
               GestureDetector(
                 onTap: () {
-                  setState(() {
-                    useSystem = !useSystem;
-                  });
+                  context.read<ThemeProvider>().useSystemTheme();
                 },
                 child: AnimatedContainer(
                   duration: Durations.short2,
@@ -151,7 +148,9 @@ class _HomePageState extends State<HomePage> {
                     child: Icon(
                       Icons.check,
                       size: 32,
-                      color: context.colorScheme.surface,
+                      color: brightness == Brightness.light
+                          ? context.colorScheme.inverseSurface
+                          : context.colorScheme.surface,
                     ),
                   ),
                 ),
