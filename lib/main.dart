@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:test_themes_switcher/constants/app_theme.dart';
-import 'package:test_themes_switcher/home_page.dart';
+import 'package:test_themes_switcher/config/app_theme.dart';
+import 'package:test_themes_switcher/presentation/pages/home_page.dart';
 import 'package:test_themes_switcher/providers/theme_provider.dart';
 
 void main() {

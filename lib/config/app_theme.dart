@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:test_themes_switcher/constants/app_colors.dart';
+import 'package:test_themes_switcher/config/app_colors.dart';
 
 class AppTheme {
   static ThemeData get lightTheme {

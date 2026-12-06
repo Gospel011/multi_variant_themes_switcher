@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-import 'package:test_themes_switcher/constants/app_icons.dart';
+import 'package:test_themes_switcher/config/app_icons.dart';
 import 'package:test_themes_switcher/extensions/context_extensions.dart';
 import 'package:test_themes_switcher/providers/theme_provider.dart';
-import 'package:test_themes_switcher/widgets/toggle_switch.dart';
+import 'package:test_themes_switcher/presentation/widgets/toggle_switch.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
