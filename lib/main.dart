@@ -18,12 +18,19 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final (theme, darkTheme) = context.select(
+      (ThemeProvider provider) => (
+        provider.getBrightnessThemeFromVariant(),
+        provider.getBrightnessThemeFromVariant(Brightness.dark),
+      ),
+    );
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Themes Switcher',
       themeMode: context.select((ThemeProvider provider) => provider.themeMode),
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
+      theme: theme,
+      darkTheme: darkTheme,
       home: HomePage(),
     );
   }
