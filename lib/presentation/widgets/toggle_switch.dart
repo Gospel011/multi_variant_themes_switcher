@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:flutter/material.dart';
-import 'package:test_themes_switcher/extensions/context_extensions.dart';
+import 'package:multi_variant_themes_switcher/extensions/context_extensions.dart';
 
 class ToggleSwitch<T> extends StatelessWidget {
   const ToggleSwitch({

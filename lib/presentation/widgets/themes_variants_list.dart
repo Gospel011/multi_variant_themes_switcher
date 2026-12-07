@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:test_themes_switcher/config/app_theme.dart';
-import 'package:test_themes_switcher/extensions/context_extensions.dart';
-import 'package:test_themes_switcher/providers/theme_provider.dart';
+import 'package:multi_variant_themes_switcher/config/app_theme.dart';
+import 'package:multi_variant_themes_switcher/extensions/context_extensions.dart';
+import 'package:multi_variant_themes_switcher/providers/theme_provider.dart';
 
 class ThemesVariantsList extends StatelessWidget {
   const ThemesVariantsList({super.key});

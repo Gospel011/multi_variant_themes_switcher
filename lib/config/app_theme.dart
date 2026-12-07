@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:test_themes_switcher/config/app_colors.dart';
+import 'package:multi_variant_themes_switcher/config/app_colors.dart';
 
 enum AppThemeVariant {
   lightClassic(describe: "Classic", brightness: Brightness.light),

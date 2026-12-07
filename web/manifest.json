@@ -1,6 +1,6 @@
 {
-    "name": "test_themes_switcher",
-    "short_name": "test_themes_switcher",
+    "name": "Themes Switcher",
+    "short_name": "Themes Switcher",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

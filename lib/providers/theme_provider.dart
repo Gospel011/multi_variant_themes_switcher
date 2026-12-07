@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:test_themes_switcher/config/app_theme.dart';
+import 'package:multi_variant_themes_switcher/config/app_theme.dart';
 
 class ThemeProvider extends ChangeNotifier {
   ThemeMode _themeMode = ThemeMode.system;

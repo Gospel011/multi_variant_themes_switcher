@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:test_themes_switcher/extensions/context_extensions.dart';
+import 'package:multi_variant_themes_switcher/extensions/context_extensions.dart';
 
 class AnimatedCheckBox extends StatelessWidget {
   const AnimatedCheckBox({
