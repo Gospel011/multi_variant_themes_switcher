@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-import 'package:test_themes_switcher/config/app_colors.dart';
 import 'package:test_themes_switcher/config/app_icons.dart';
-import 'package:test_themes_switcher/config/app_theme.dart';
 import 'package:test_themes_switcher/extensions/context_extensions.dart';
+import 'package:test_themes_switcher/presentation/widgets/animated_check_box.dart';
+import 'package:test_themes_switcher/presentation/widgets/themes_variants_list.dart';
 import 'package:test_themes_switcher/providers/theme_provider.dart';
 import 'package:test_themes_switcher/presentation/widgets/toggle_switch.dart';
 
@@ -13,7 +13,9 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final themeMode = context.watch<ThemeProvider>().themeMode;
+    final themeMode = context.select(
+      (ThemeProvider provider) => provider.themeMode,
+    );
     final useSystem = themeMode == ThemeMode.system;
     final brightness = context.colorScheme.brightness;
 
@@ -33,8 +35,6 @@ class HomePage extends StatelessWidget {
                       //* DAY-NIGHT ICON
                       Builder(
                         builder: (context) {
-                          final brightness = context.colorScheme.brightness;
-
                           return AnimatedCrossFade(
                             firstChild: SvgPicture.asset(
                               AppIconPaths.sunColor,
@@ -79,7 +79,7 @@ class HomePage extends StatelessWidget {
                     ],
                   ),
 
-                  //* TOOGLE SWITCH
+                  //* TOGGLE SWITCH
                   ToggleSwitch(
                     value: context.colorScheme.brightness,
                     values: Brightness.values.reversed,
@@ -108,7 +108,9 @@ class HomePage extends StatelessWidget {
                       );
                     },
                     onChanged: (value) {
-                      context.read<ThemeProvider>().toggleTheme(context);
+                      context.read<ThemeProvider>().toggleTheme(
+                        currentBrightness: context.colorScheme.brightness,
+                      );
                     },
                   ),
 
@@ -125,61 +127,7 @@ class HomePage extends StatelessWidget {
                     ],
                   ),
 
-                  Builder(
-                    builder: (context) {
-                      final variants = brightness == Brightness.light
-                          ? AppThemeVariant.lightThemes
-                          : AppThemeVariant.darkThemes;
-
-                      final selectedVariant = context.select(
-                        (ThemeProvider provider) =>
-                            provider.getThemeVariant(context),
-                      );
-
-                      return Column(
-                        children: List<Widget>.generate(variants.length, (
-                          int index,
-                        ) {
-                          final variant = variants.elementAt(index);
-
-                          return Theme(
-                            data: AppTheme.getThemeFromVariant(
-                              variant: variant,
-                            ),
-                            child: Builder(
-                              builder: (context) {
-                                return ListTile(
-                                  selectedTileColor: context
-                                      .colorScheme
-                                      .secondaryContainer
-                                      .withValues(alpha: 0.5),
-                                  selected: variant == selectedVariant,
-                                  title: Text(variant.describe),
-                                  trailing: AnimatedContainer(
-                                    duration: Durations.medium2,
-                                    width: 24,
-                                    height: 24,
-                                    decoration: BoxDecoration(
-                                      color: context.colorScheme.primary,
-                                      shape: BoxShape.circle,
-                                    ),
-                                  ),
-                                  onTap: () {
-                                    context
-                                        .read<ThemeProvider>()
-                                        .updateBrightnessThemeVariant(
-                                          brightness,
-                                          variant: variant,
-                                        );
-                                  },
-                                );
-                              },
-                            ),
-                          );
-                        }),
-                      );
-                    },
-                  ),
+                  ThemesVariantsList(),
                 ],
               ),
             ),
@@ -198,36 +146,11 @@ class HomePage extends StatelessWidget {
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
               ),
 
-              GestureDetector(
-                onTap: () {
+              AnimatedCheckBox(
+                value: useSystem,
+                onChanged: (newValue) {
                   context.read<ThemeProvider>().useSystemTheme();
                 },
-                child: AnimatedContainer(
-                  duration: Durations.short2,
-                  curve: Curves.easeOut,
-                  padding: EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: useSystem
-                        ? context.colorScheme.surfaceContainer
-                        : null,
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: context.colorScheme.surfaceContainer,
-                    ),
-                  ),
-                  child: AnimatedOpacity(
-                    duration: Durations.short2,
-                    curve: Curves.easeOut,
-                    opacity: useSystem ? 1 : 0,
-                    child: Icon(
-                      Icons.check,
-                      size: 32,
-                      color: brightness == Brightness.light
-                          ? context.colorScheme.inverseSurface
-                          : context.colorScheme.surface,
-                    ),
-                  ),
-                ),
               ),
             ],
           ),

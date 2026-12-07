@@ -1,4 +1,4 @@
 class AppIconPaths {
-  static final cloudMoon = 'assets/svg/cloud_moon.svg';
-  static final sunColor = 'assets/svg/sun_color.svg';
+  static const cloudMoon = 'assets/svg/cloud_moon.svg';
+  static const sunColor = 'assets/svg/sun_color.svg';
 }

@@ -2,28 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:test_themes_switcher/config/app_colors.dart';
 
 enum AppThemeVariant {
-  lightClassic("Classic"),
-  lightPeach("Peach"),
-  lightMint("Mint"),
+  lightClassic(describe: "Classic", brightness: Brightness.light),
+  lightPeach(describe: "Peach", brightness: Brightness.light),
+  lightMint(describe: "Mint", brightness: Brightness.light),
 
-  darkClassic("Classic"),
-  darkMidnight("Midnight"),
-  darkForest("Dark forest");
+  darkClassic(describe: "Classic", brightness: Brightness.dark),
+  darkMidnight(describe: "Midnight", brightness: Brightness.dark),
+  darkForest(describe: "Dark forest", brightness: Brightness.dark);
 
   final String describe;
-  AppThemeVariant(this.describe);
+  final Brightness brightness;
+  AppThemeVariant({required this.describe, required this.brightness});
 
-  static List<AppThemeVariant> get lightThemes => [
-    AppThemeVariant.lightClassic,
-    AppThemeVariant.lightPeach,
-    AppThemeVariant.lightMint,
-  ];
+  static List<AppThemeVariant> get lightThemes => AppThemeVariant.values
+      .where((value) => value.brightness == Brightness.light)
+      .toList();
 
-  static List<AppThemeVariant> get darkThemes => [
-    AppThemeVariant.darkClassic,
-    AppThemeVariant.darkMidnight,
-    AppThemeVariant.darkForest,
-  ];
+  static List<AppThemeVariant> get darkThemes => AppThemeVariant.values
+      .where((value) => value.brightness == Brightness.dark)
+      .toList();
 }
 
 class AppTheme {

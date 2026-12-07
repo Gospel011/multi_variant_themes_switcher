@@ -31,7 +31,7 @@ class ToggleSwitch<T> extends StatelessWidget {
     return Column(
       spacing: 20,
       children: [
-        //* TOOGLE SWITCH
+        //* TOGGLE SWITCH
         SizedBox(
           height: 56,
           child: AnimatedToggleSwitch.size(
