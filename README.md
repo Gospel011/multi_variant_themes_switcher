@@ -1,6 +1,6 @@
 # multi_variant_themes_switcher
 
-A new Flutter project.
+A flutter app that allows the user to switch between different variations of light and dark mode, allowing them to personalize their app.
 
 ## Getting Started
 
